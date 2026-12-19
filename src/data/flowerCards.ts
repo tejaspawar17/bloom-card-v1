@@ -70,7 +70,7 @@ export const FLOWER_CARDS: FlowerCard[] = [
     headline: 'Radiant Warmth',
     folklore: 'In Greek mythology, the water nymph Clytie turned into a sunflower, forever facing the sun god Apollo.',
     sentiment: 'Adoration & Loyalty',
-    image: '/assets/flower-illustrations/sunflower.png'
+    image: '/assets/flower-illustrations/sunflower.png?v=2'
   },
   {
     id: 'pink_peony',

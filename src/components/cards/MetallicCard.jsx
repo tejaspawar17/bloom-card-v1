@@ -82,6 +82,19 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
         <FlowerInfoPill variant="front" />
       </div>
 
+      {/* 50%-Gray Frosted Sandblasted Pewter Texture on Flower Artwork (Option D, zero color/saturation loss) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-[clamp(10px,3.3cqw,12px)] overflow-hidden pointer-events-none mix-blend-overlay opacity-[0.48] z-[11]"
+      >
+        <img
+          src="/assets/bloom/metallic_grain_bump.png?v=2"
+          alt=""
+          className="w-full h-full object-cover select-none no-callout"
+          draggable={false}
+        />
+      </div>
+
       {/* Inner Metallic Bevel on Artwork Window */}
       <div
         aria-hidden="true"

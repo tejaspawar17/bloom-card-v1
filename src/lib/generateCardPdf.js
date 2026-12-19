@@ -206,6 +206,8 @@ async function prepareElementForMobileCapture(rootElement) {
       fontSize: cs.fontSize,
       lineHeight: cs.lineHeight,
       letterSpacing: cs.letterSpacing,
+      rowGap: cs.rowGap,
+      columnGap: cs.columnGap,
       boxShadow: cs.boxShadow,
       borderTopWidth: cs.borderTopWidth,
       borderRightWidth: cs.borderRightWidth,
@@ -220,6 +222,14 @@ async function prepareElementForMobileCapture(rootElement) {
       paddingBottom: cs.paddingBottom,
       paddingLeft: cs.paddingLeft,
     };
+
+    const hasMarginCqw = /(?:^|\s)-?m-\[[^\]]*cqw/.test(cls);
+    const hasMxCqw = /(?:^|\s)-?mx-\[[^\]]*cqw/.test(cls);
+    const hasMyCqw = /(?:^|\s)-?my-\[[^\]]*cqw/.test(cls);
+    if (hasMarginCqw || hasMyCqw || /(?:^|\s)-?mt-\[[^\]]*cqw/.test(cls)) computed.marginTop = cs.marginTop;
+    if (hasMarginCqw || hasMxCqw || /(?:^|\s)-?mr-\[[^\]]*cqw/.test(cls)) computed.marginRight = cs.marginRight;
+    if (hasMarginCqw || hasMyCqw || /(?:^|\s)-?mb-\[[^\]]*cqw/.test(cls)) computed.marginBottom = cs.marginBottom;
+    if (hasMarginCqw || hasMxCqw || /(?:^|\s)-?ml-\[[^\]]*cqw/.test(cls)) computed.marginLeft = cs.marginLeft;
 
     if (hasInsetCqw || /(?:^|\s)-?top-\[[^\]]*cqw/.test(cls)) computed.top = cs.top;
     if (hasInsetCqw || /(?:^|\s)-?right-\[[^\]]*cqw/.test(cls)) computed.right = cs.right;

@@ -84,22 +84,13 @@ export function PaperCardFront({ state: propState, flower: propFlower, onOpenEdi
           </AnimatePresence>
         </div>
 
-        {/* Cotton Watercolor Paper Tooth (<img> ensures print-sheet capture pre-rasterizes it) */}
+        {/* 50%-Gray High-Pass Cotton & Linen Paper Bump (zero color/saturation loss, print-export safe) */}
         <img
-          src="/assets/polaroid-defaults/paper_texture.png"
+          src="/assets/bloom/paper_grain_bump.png?v=3"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none no-callout mix-blend-multiply opacity-[0.22] z-[5]"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[107%] h-[105%] max-w-none object-cover pointer-events-none select-none no-callout mix-blend-overlay opacity-[0.58] z-[5]"
           draggable={false}
-        />
-
-        {/* Letterpress Debossed Inner Plate Shadow */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none z-[6]"
-          style={{
-            boxShadow: 'inset 0 1px 4px rgba(45, 35, 20, 0.24), inset 0 0 0 1px rgba(45, 35, 20, 0.08)',
-          }}
         />
 
         {/* Soft Warm Matte Sunlight Roll (active only during tilt preview / reveal) */}

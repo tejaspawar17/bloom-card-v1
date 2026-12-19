@@ -1,9 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { motion, useDragControls, AnimatePresence, useMotionValue } from 'framer-motion';
 import { Check, ArrowsClockwise, X } from '@phosphor-icons/react';
 import { useCard } from '@/context/CardContext';
 import { STICKERS } from '@/data/cardData';
 import StampDustParticles from '@/components/ui/StampDustParticles';
+
+const REF_CARD_WIDTH = 350;
+const REF_CARD_HEIGHT = 488;
 
 export function DraggableSticker({ stickerData, isPreview = false }) {
   const { dispatch } = useCard();
@@ -11,8 +14,30 @@ export function DraggableSticker({ stickerData, isPreview = false }) {
   const [isRotating, setIsRotating] = useState(false);
   const [hasLanded, setHasLanded] = useState(false);
   const [landKey, setLandKey] = useState(0);
+  const [cardDims, setCardDims] = useState({ w: REF_CARD_WIDTH, h: REF_CARD_HEIGHT });
   const stickerRef = useRef(null);
   const dragControls = useDragControls();
+
+  // Scale canonical 350x488 coordinates onto the live card size so Studio, Mobile, and Print Export align 1:1
+  useLayoutEffect(() => {
+    const parent = stickerRef.current?.parentElement;
+    if (!parent) return;
+    const measure = () => {
+      const w = parent.clientWidth || REF_CARD_WIDTH;
+      const h = parent.clientHeight || REF_CARD_HEIGHT;
+      setCardDims((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(parent);
+    return () => ro.disconnect();
+  }, []);
+
+  const scaleX = cardDims.w / REF_CARD_WIDTH;
+  const scaleY = cardDims.h / REF_CARD_HEIGHT;
+  const renderX = (stickerData.x || 0) * scaleX;
+  const renderY = (stickerData.y || 0) * scaleY;
 
   // Zero-latency direct GPU rotation via Framer MotionValue (0 React re-renders during drag)
   const rotate = useMotionValue(stickerData.r || 0);
@@ -81,21 +106,26 @@ export function DraggableSticker({ stickerData, isPreview = false }) {
 
   const handleDragEnd = (event, info) => {
     setLandKey(Date.now());
-    const cardWidth = stickerRef.current?.parentElement?.clientWidth || 360;
-    const cardHeight = stickerRef.current?.parentElement?.clientHeight || 500;
+    const cardWidth = stickerRef.current?.parentElement?.clientWidth || cardDims.w || REF_CARD_WIDTH;
+    const cardHeight = stickerRef.current?.parentElement?.clientHeight || cardDims.h || REF_CARD_HEIGHT;
+    const curScaleX = cardWidth / REF_CARD_WIDTH;
+    const curScaleY = cardHeight / REF_CARD_HEIGHT;
     const isCmiyglSticker = stickerData.stickerId === "cmiygl";
     const stickerWidth = stickerRef.current?.offsetWidth || (isCmiyglSticker ? 214 : 160);
     const stickerHeight = stickerRef.current?.offsetHeight || (isCmiyglSticker ? 118 : stickerWidth);
 
-    // Clamp position so sticker stays on card and never overlaps the top segmented control
-    const clampedX = Math.max(-stickerWidth * 0.4, Math.min(cardWidth - stickerWidth * 0.6, stickerData.x + info.offset.x));
-    const clampedY = Math.max(8, Math.min(cardHeight - stickerHeight * 0.6, stickerData.y + info.offset.y));
+    // Clamp position in rendered pixels, then normalize back to canonical 350x488 coordinates
+    const clampedX = Math.max(-stickerWidth * 0.4, Math.min(cardWidth - stickerWidth * 0.6, renderX + info.offset.x));
+    const clampedY = Math.max(8, Math.min(cardHeight - stickerHeight * 0.6, renderY + info.offset.y));
 
     dispatch({
       type: 'UPDATE_STICKER_POS',
       payload: { 
         id: stickerData.id, 
-        pos: { x: clampedX, y: clampedY } 
+        pos: {
+          x: Math.round((clampedX / curScaleX) * 10) / 10,
+          y: Math.round((clampedY / curScaleY) * 10) / 10,
+        } 
       }
     });
   };
@@ -236,14 +266,14 @@ export function DraggableSticker({ stickerData, isPreview = false }) {
       onTouchMove={!isPreview ? handleTouchMove : undefined}
       onTouchEnd={!isPreview ? handleTouchEnd : undefined}
       onTouchCancel={!isPreview ? handleTouchEnd : undefined}
-      initial={{ 
-        x: stickerData.x, 
-        y: stickerData.y - 14, 
-        scale: 1.15,
-      }}
+      initial={
+        isPreview
+          ? { x: renderX, y: renderY, scale: 1 }
+          : { x: renderX, y: renderY - 14, scale: 1.15 }
+      }
       animate={{ 
-        x: stickerData.x, 
-        y: stickerData.y,
+        x: renderX, 
+        y: renderY,
         scale: 1,
       }}
       transition={{ 

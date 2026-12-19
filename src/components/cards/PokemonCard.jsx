@@ -53,7 +53,7 @@ export function PokemonCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview
         aria-hidden="true"
         className="absolute inset-0 z-[5] pointer-events-none mix-blend-overlay"
         style={{
-          opacity: 0.42 + tiltIntensity * 0.2,
+          opacity: 0.50 + tiltIntensity * 0.2,
           backgroundImage:
             'repeating-linear-gradient(122deg, rgba(255,70,150,0.34) 0%, rgba(255,195,65,0.30) 9%, rgba(110,245,145,0.28) 18%, rgba(65,220,255,0.36) 27%, rgba(155,115,255,0.34) 36%, rgba(255,255,255,0.42) 44%, rgba(255,70,150,0.34) 52%)',
           backgroundSize: '240% 240%',
@@ -89,7 +89,7 @@ export function PokemonCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview
           viewBox="0 0 340 210"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full pointer-events-none"
+          className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen"
           style={hasTilt ? { transform: `translate3d(${-tiltX * 8}px, ${-tiltY * 6}px, 0)` } : undefined}
         >
           <defs>
@@ -115,16 +115,16 @@ export function PokemonCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview
           <circle cx="272" cy="162" r="21" fill={`url(#${holoUid}-cyan)`} opacity="0.48" />
           <circle cx="198" cy="96" r="10" fill={`url(#${holoUid}-gold)`} opacity="0.34" />
           {/* 4-point cosmos starburst sparkles */}
-          <path d="M88 18 L90.2 25.8 L98 28 L90.2 30.2 L88 38 L85.8 30.2 L78 28 L85.8 25.8 Z" fill="#FFFFFF" opacity="0.82" />
-          <path d="M168 30 L169.5 35.5 L175 37 L169.5 38.5 L168 44 L166.5 38.5 L161 37 L166.5 35.5 Z" fill="#E6FCFF" opacity="0.76" />
-          <path d="M278 20 L280 27 L287 29 L280 31 L278 38 L276 31 L269 29 L276 27 Z" fill="#FFF5C2" opacity="0.85" />
-          <path d="M312 118 L313.6 123.4 L319 125 L313.6 126.6 L312 132 L310.4 126.6 L305 125 L310.4 123.4 Z" fill="#FFFFFF" opacity="0.78" />
-          <path d="M254 110 L255.8 116.2 L262 118 L255.8 119.8 L254 126 L252.2 119.8 L246 118 L252.2 116.2 Z" fill="#E6FCFF" opacity="0.72" />
-          <path d="M294 176 L296.4 184.6 L305 187 L296.4 189.4 L294 198 L291.6 189.4 L283 187 L291.6 184.6 Z" fill="#FFF5C2" opacity="0.80" />
-          <path d="M206 180 L207.4 185 L212.4 186.4 L207.4 187.8 L206 192.8 L204.6 187.8 L199.6 186.4 L204.6 185 Z" fill="#FFFFFF" opacity="0.68" />
-          <path d="M108 172 L109.8 178.2 L116 180 L109.8 181.8 L108 188 L106.2 181.8 L100 180 L106.2 178.2 Z" fill="#E6FCFF" opacity="0.75" />
-          <path d="M36 164 L38 171 L45 173 L38 175 L36 182 L34 175 L27 173 L34 171 Z" fill="#FFF5C2" opacity="0.82" />
-          <path d="M64 96 L65.3 100.7 L70 102 L65.3 103.3 L64 108 L62.7 103.3 L58 102 L62.7 100.7 Z" fill="#FFFFFF" opacity="0.65" />
+          <path d="M88 18 L90.2 25.8 L98 28 L90.2 30.2 L88 38 L85.8 30.2 L78 28 L85.8 25.8 Z" fill="#FFFFFF" opacity="0.56" />
+          <path d="M168 30 L169.5 35.5 L175 37 L169.5 38.5 L168 44 L166.5 38.5 L161 37 L166.5 35.5 Z" fill="#E6FCFF" opacity="0.50" />
+          <path d="M278 20 L280 27 L287 29 L280 31 L278 38 L276 31 L269 29 L276 27 Z" fill="#FFF5C2" opacity="0.58" />
+          <path d="M312 118 L313.6 123.4 L319 125 L313.6 126.6 L312 132 L310.4 126.6 L305 125 L310.4 123.4 Z" fill="#FFFFFF" opacity="0.52" />
+          <path d="M254 110 L255.8 116.2 L262 118 L255.8 119.8 L254 126 L252.2 119.8 L246 118 L252.2 116.2 Z" fill="#E6FCFF" opacity="0.48" />
+          <path d="M294 176 L296.4 184.6 L305 187 L296.4 189.4 L294 198 L291.6 189.4 L283 187 L291.6 184.6 Z" fill="#FFF5C2" opacity="0.55" />
+          <path d="M206 180 L207.4 185 L212.4 186.4 L207.4 187.8 L206 192.8 L204.6 187.8 L199.6 186.4 L204.6 185 Z" fill="#FFFFFF" opacity="0.45" />
+          <path d="M108 172 L109.8 178.2 L116 180 L109.8 181.8 L108 188 L106.2 181.8 L100 180 L106.2 178.2 Z" fill="#E6FCFF" opacity="0.50" />
+          <path d="M36 164 L38 171 L45 173 L38 175 L36 182 L34 175 L27 173 L34 171 Z" fill="#FFF5C2" opacity="0.56" />
+          <path d="M64 96 L65.3 100.7 L70 102 L65.3 103.3 L64 108 L62.7 103.3 L58 102 L62.7 100.7 Z" fill="#FFFFFF" opacity="0.44" />
         </svg>
       </div>
 
@@ -354,23 +354,24 @@ export function PokemonCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevie
                     </svg>
                     {/* Iridescent prismatic rainbow sheen */}
                     <div
-                      className="absolute inset-0 rounded-full mix-blend-color-dodge opacity-55 pointer-events-none"
+                      className="absolute inset-0 rounded-full mix-blend-overlay opacity-65 pointer-events-none"
                       style={{
                         background: 'linear-gradient(125deg, rgba(255,60,180,0.45) 0%, rgba(255,215,70,0.2) 22%, rgba(75,235,255,0.6) 44%, rgba(165,255,120,0.45) 64%, rgba(175,115,255,0.55) 82%, rgba(255,140,60,0.4) 100%)',
                       }}
                     />
-                    {/* Micro-glitter foil grain */}
-                    <div
-                      className="absolute inset-0 rounded-full mix-blend-overlay opacity-40 pointer-events-none"
-                      style={{
-                        backgroundImage: 'url(/assets/pokemon-back/card-foil.png)',
-                        backgroundSize: '85%',
-                      }}
+                    {/* Micro-glitter foil grain (<img> ensures print-sheet capture pre-rasterizes it) */}
+                    <img
+                      src="/assets/pokemon-back/card-foil.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover rounded-full mix-blend-overlay opacity-45 pointer-events-none select-none no-callout"
+                      draggable={false}
                     />
-                    {/* Animated diagonal holographic light sweep */}
+                    {/* Animated diagonal holographic light sweep (locked cleanly in print/preview) */}
                     <div
-                      className="absolute -inset-[25%] trainer-seal-holo-sweep mix-blend-soft-light opacity-75 pointer-events-none"
+                      className={`absolute -inset-[25%] ${isPreview ? '' : 'trainer-seal-holo-sweep'} mix-blend-soft-light opacity-75 pointer-events-none`}
                       style={{
+                        ...(isPreview ? { transform: 'translate3d(-12%, 0, 0) rotate(24deg)' } : {}),
                         background: 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.85) 45%, rgba(120,240,255,0.75) 52%, rgba(255,140,235,0.65) 58%, transparent 80%)',
                       }}
                     />
