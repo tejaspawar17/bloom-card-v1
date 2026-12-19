@@ -8,8 +8,23 @@ import { EmojiStamp } from '@/components/card/EmojiStamp';
 import { PolaroidFrame } from '@/components/card/PolaroidFrame';
 import { FlowerNameBadge, FlowerUsecaseBadge, Polaroid, Stamp, CardSubjectBox, CardMessageBox } from '@/components/ui';
 
-export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview = false }) {
+function computeTiltMetrics(holoTilt) {
+  const hasTilt = Boolean(holoTilt);
+  const tiltX = hasTilt ? Math.max(-0.6, Math.min(0.6, holoTilt.x || 0)) : 0;
+  const tiltY = hasTilt ? Math.max(-0.6, Math.min(0.6, holoTilt.y || 0)) : 0;
+  return {
+    hasTilt,
+    bgPosX: 50 + tiltX * 70,
+    bgPosY: 50 + tiltY * 70,
+    glareX: 50 + tiltX * 95,
+    glareY: 50 + tiltY * 95,
+    tiltIntensity: Math.min(1, Math.hypot(tiltX, tiltY) * 1.6),
+  };
+}
+
+export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview = false, holoTilt = null }) {
   const { state, flower } = useCard();
+  const { hasTilt, bgPosX, bgPosY, glareX, glareY, tiltIntensity } = computeTiltMetrics(holoTilt);
 
   return (
     <div 
@@ -67,11 +82,12 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
         <FlowerInfoPill variant="front" />
       </div>
 
-      {/* Metallic Sheen Overlay */}
-      <div 
-        className="absolute inset-0 pointer-events-none mix-blend-overlay opacity-40 z-10"
+      {/* Inner Metallic Bevel on Artwork Window */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-[clamp(10px,3.3cqw,12px)] pointer-events-none z-[12]"
         style={{
-          background: 'linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(200,200,200,0) 40%, rgba(255,255,255,0.6) 70%, rgba(0,0,0,0.3) 100%)'
+          boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.55), inset 0 -1px 3px rgba(0,0,0,0.35)',
         }}
       />
 
@@ -89,6 +105,40 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
         draggable={false}
       />
 
+      {/* Anisotropic Brushed-Chrome Diagonal Band */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none mix-blend-overlay z-[22]"
+        style={{
+          opacity: 0.48 + tiltIntensity * 0.24,
+          backgroundImage:
+            'linear-gradient(128deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.68) 18%, rgba(210,224,238,0.18) 32%, rgba(45,52,60,0.30) 48%, rgba(255,250,240,0.72) 64%, rgba(190,210,228,0.16) 78%, rgba(255,255,255,0.52) 100%)',
+          backgroundSize: '230% 230%',
+          backgroundPosition: `${bgPosX}% ${bgPosY}%`,
+        }}
+      />
+
+      {/* Fine Brushed-Metal Grain (<img> ensures print-sheet capture pre-rasterizes it) */}
+      <img
+        src="/assets/pokemon-back/card-foil.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none no-callout mix-blend-soft-light opacity-[0.16] z-[23]"
+        draggable={false}
+      />
+
+      {/* Live Tilt Chrome Specular Highlight (active only during tilt preview / reveal) */}
+      {hasTilt && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[24]"
+          style={{
+            opacity: 0.38 + tiltIntensity * 0.42,
+            background: `radial-gradient(ellipse 65% 45% at ${glareX}% ${glareY}%, rgba(255,255,255,0.95) 0%, rgba(225,238,255,0.42) 32%, rgba(255,244,218,0.18) 54%, transparent 74%)`,
+          }}
+        />
+      )}
+
       {state?.stickers?.filter(s => s.side === 'front').map(sticker => ( <DraggableSticker key={sticker.id} stickerData={sticker} isPreview={isPreview} /> ))} 
 
       {/* Subject Box */}
@@ -102,9 +152,10 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
   );
 }
 
-export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview = false }) {
+export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview = false, holoTilt = null }) {
   const { state, flower, dispatch } = useCard();
   const [isEditing, setIsEditing] = useState(false);
+  const { hasTilt, bgPosX, bgPosY, glareX, glareY, tiltIntensity } = computeTiltMetrics(holoTilt);
 
   const getBackImageSrc = () => {
     if (state.selectedBackImage === 'none') return null;
@@ -122,6 +173,31 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
         className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none no-callout"
         draggable={false}
       />
+
+      {/* Anisotropic Brushed-Chrome Diagonal Band */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none mix-blend-overlay z-[5]"
+        style={{
+          opacity: 0.34 + tiltIntensity * 0.24,
+          backgroundImage:
+            'linear-gradient(128deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.68) 18%, rgba(210,224,238,0.18) 32%, rgba(45,52,60,0.30) 48%, rgba(255,250,240,0.72) 64%, rgba(190,210,228,0.16) 78%, rgba(255,255,255,0.52) 100%)',
+          backgroundSize: '230% 230%',
+          backgroundPosition: `${bgPosX}% ${bgPosY}%`,
+        }}
+      />
+
+      {/* Live Tilt Chrome Specular Highlight (active only during tilt preview / reveal) */}
+      {hasTilt && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[6]"
+          style={{
+            opacity: 0.30 + tiltIntensity * 0.38,
+            background: `radial-gradient(ellipse 65% 45% at ${glareX}% ${glareY}%, rgba(255,255,255,0.95) 0%, rgba(225,238,255,0.42) 32%, rgba(255,244,218,0.18) 54%, transparent 74%)`,
+          }}
+        />
+      )}
 
       {/* Anchored Title Pill Layer */}
       <div className="absolute inset-0 pointer-events-none z-50 overflow-visible">
@@ -143,21 +219,21 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
       </div>
 
       {/* Labels added as real text for crisp rendering */}
-      <div className="absolute z-30 top-[54.5%] left-[17%] font-['Instrument_Serif',serif] text-[4.44cqw] leading-[5.33cqw] antialiased text-[#141413] font-normal tracking-wide" style={{ WebkitTextStroke: '0.2px currentColor' }}>To:</div>
-      <div className="absolute z-30 bottom-[13.3%] left-[39.25%] font-['Instrument_Serif',serif] text-[4.44cqw] leading-[5.33cqw] antialiased text-[#141413] font-normal tracking-wide" style={{ WebkitTextStroke: '0.2px currentColor' }}>From:</div>
+      <div className="absolute z-30 top-[54.5%] left-[17%] font-['Instrument_Serif',serif] text-[4.44cqw] leading-[5.33cqw] antialiased text-[#141413] font-normal tracking-wide" style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}>To:</div>
+      <div className="absolute z-30 bottom-[13.3%] left-[39.25%] font-['Instrument_Serif',serif] text-[4.44cqw] leading-[5.33cqw] antialiased text-[#141413] font-normal tracking-wide" style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}>From:</div>
 
       <div 
-        className={`absolute z-30 top-[54.0%] left-[24%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        className={`absolute z-30 top-[54.0%] left-[24%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}
         onClick={() => !isPreview && onOpenEditMessage?.()}
-        style={{ WebkitTextStroke: '0.2px currentColor' }}
       >
         {state.to}
       </div>
 
       <div 
-        className={`absolute z-30 top-[60.5%] left-[17%] right-[16%] max-h-[24%] overflow-hidden font-['Source_Serif_4','Source_Serif_Pro',serif] text-[3.33cqw] leading-[4.17cqw] text-[#141413] font-normal tracking-normal text-left rounded p-1 -ml-1 outline-none min-w-[50px] min-h-[20px] break-words whitespace-pre-wrap antialiased group ${isPreview ? '' : 'cursor-pointer hover:bg-black/5'}`}
+        className={`absolute z-30 top-[60.5%] left-[17%] right-[16%] max-h-[24%] overflow-hidden font-['Source_Serif_4','Source_Serif_Pro',serif] text-[3.45cqw] leading-[4.55cqw] text-[#141413] font-normal tracking-normal text-left rounded p-1 -ml-1 outline-none min-w-[50px] min-h-[20px] break-words whitespace-pre-wrap antialiased group ${isPreview ? '' : 'cursor-pointer hover:bg-black/5'}`}
+        style={{ textShadow: '0 0.75px 0 rgba(255, 255, 255, 0.42)' }}
         onClick={() => !isPreview && onOpenEditMessage?.()}
-        style={{ WebkitTextStroke: '0.2px currentColor' }}
       >
         {state.message || (!isPreview ? (
           <span className="opacity-75 group-hover:opacity-100 transition-opacity duration-300">
@@ -167,9 +243,9 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
       </div>
 
       <div 
-        className={`absolute z-30 bottom-[13.5%] left-[50.25%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        className={`absolute z-30 bottom-[13.5%] left-[50.25%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}
         onClick={() => !isPreview && onOpenEditMessage?.()}
-        style={{ WebkitTextStroke: '0.2px currentColor' }}
       >
         {state.from}
       </div>

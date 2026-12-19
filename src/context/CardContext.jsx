@@ -47,6 +47,12 @@ function cardReducer(state, action) {
       return { ...state, trainerName: action.payload };
     case 'SET_TRAINER_BIO':
       return { ...state, trainerBio: action.payload };
+    case 'SET_TRAINER_DOB':
+      return { ...state, trainerDob: action.payload };
+    case 'SET_TRAINER_MAIN':
+      return { ...state, trainerMain: action.payload };
+    case 'SET_TRAINER_EXP':
+      return { ...state, trainerExp: action.payload };
     case 'SET_STAMP_EMOJI':
       return { ...state, stampEmoji: action.payload };
     case 'SET_BG_IMAGE_CHOICE':

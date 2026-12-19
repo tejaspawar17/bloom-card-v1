@@ -10,6 +10,7 @@ export function FlowerInfoPill({ variant }: { variant?: 'front' | 'back' }) {
   // Use the passed variant or fallback to activeSide for backward compatibility
   const side = variant || state.activeSide;
   const text = side === 'front' ? flower?.name : flower?.meaning;
+  const isPaper = state.cardType === 'paper';
 
   return (
       <div 
@@ -27,7 +28,9 @@ export function FlowerInfoPill({ variant }: { variant?: 'front' | 'back' }) {
           style={{
             backdropFilter: 'blur(12px) saturate(160%) brightness(1.2)',
             WebkitBackdropFilter: 'blur(12px) saturate(160%) brightness(1.2)',
-            background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(240, 240, 240, 0.50) 50%, rgba(250, 250, 250, 0.60) 100%)',
+            background: isPaper
+              ? 'linear-gradient(180deg, rgba(255, 252, 244, 0.74) 0%, rgba(246, 240, 228, 0.56) 50%, rgba(252, 248, 238, 0.66) 100%)'
+              : 'linear-gradient(180deg, rgba(246, 250, 255, 0.74) 0%, rgba(226, 234, 242, 0.54) 50%, rgba(244, 248, 252, 0.66) 100%)',
           }}
         />
         
@@ -47,7 +50,13 @@ export function FlowerInfoPill({ variant }: { variant?: 'front' | 'back' }) {
           }}
         />
 
-        <span className="relative z-10 font-['Instrument_Serif','Playfair_Display','Times_New_Roman',serif] text-[#1A1A1A] text-[clamp(12px,4cqw,15px)] leading-[clamp(15px,5cqw,20px)] font-normal tracking-wide px-2.5 truncate text-center antialiased w-full" style={{ textShadow: "0 1px 4px rgba(255,255,255,0.8), 0 0 10px rgba(255,255,255,0.6)", WebkitTextStroke: "0.2px currentColor" }}>
+        <span
+          className={clsx(
+            "relative z-10 font-['Instrument_Serif','Playfair_Display','Times_New_Roman',serif] text-[clamp(12px,4cqw,15px)] leading-[clamp(15px,5cqw,20px)] font-normal tracking-wide px-2.5 truncate text-center antialiased w-full",
+            isPaper ? 'text-[#1F1C18]' : 'text-[#14171A]'
+          )}
+          style={{ textShadow: "0 1px 4px rgba(255,255,255,0.8), 0 0 10px rgba(255,255,255,0.6)" }}
+        >
           {text}
         </span>
       </div>

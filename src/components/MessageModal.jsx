@@ -13,6 +13,8 @@ export default function MessageModal({ onClose }) {
   const [message, setMessage] = useState(state.message || '');
   const [trainerName, setTrainerName] = useState(state.trainerName || '');
   const [trainerBio, setTrainerBio] = useState(state.trainerBio || '');
+  const [trainerDob, setTrainerDob] = useState(state.trainerDob || '');
+  const [trainerMain, setTrainerMain] = useState(state.trainerMain || '');
 
   // Mobile virtual keyboard state (boolean only - avoids 60fps visualViewport jitter & iOS transform caret bug)
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
@@ -87,6 +89,8 @@ export default function MessageModal({ onClose }) {
     dispatch({ type: 'SET_MESSAGE', payload: message });
     dispatch({ type: 'SET_TRAINER_NAME', payload: trainerName });
     dispatch({ type: 'SET_TRAINER_BIO', payload: trainerBio });
+    dispatch({ type: 'SET_TRAINER_DOB', payload: trainerDob });
+    dispatch({ type: 'SET_TRAINER_MAIN', payload: trainerMain });
     onClose();
   };
 
@@ -96,6 +100,8 @@ export default function MessageModal({ onClose }) {
     if (isTrainer) {
       setTrainerName('');
       setTrainerBio('');
+      setTrainerDob('');
+      setTrainerMain('');
     } else {
       setTo('');
       setFrom('');
@@ -169,7 +175,7 @@ export default function MessageModal({ onClose }) {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={isTrainer ? "Edit Trainer Details" : "Edit Card Message"}
+          aria-label={isTrainer ? "Edit Trainer ID" : "Edit Card Message"}
           className="relative z-10 w-full max-w-[440px] sm:max-w-[480px] max-h-[calc(100svh-24px)] sm:max-h-[calc(100svh-32px)] bg-[#0E0E0E] rounded-[20px] sm:rounded-[24px] overflow-hidden flex flex-col shadow-[0_24px_60px_rgba(0,0,0,0.85)] border border-white/[0.12] select-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -180,7 +186,7 @@ export default function MessageModal({ onClose }) {
           {/* Header Bar */}
           <div className="flex items-center justify-between h-[48px] sm:h-[60px] pl-4 sm:pl-5 pr-2 sm:pr-[11px] bg-[#1F1F1F] border-b border-white/[0.08] shrink-0">
             <h2 className="text-[rgba(255,255,255,0.85)] font-semibold text-[15px] sm:text-[17px] leading-[20px] sm:leading-[22px] tracking-[-0.02em] font-sans">
-              {isTrainer ? 'Trainer Details' : 'Your Personal Note'}
+              {isTrainer ? 'Trainer ID' : 'Your Personal Note'}
             </h2>
             
             {/* Cancel Button (Destructive Icon Button) */}
@@ -211,21 +217,21 @@ export default function MessageModal({ onClose }) {
           >
             {isTrainer ? (
               <>
-                {/* Name Field */}
+                {/* Trainer Name Field */}
                 <div className="flex flex-col gap-1 sm:gap-1.5">
                   <div className="flex items-center justify-between">
                     <label htmlFor="trainer-name-input" className="text-[12px] sm:text-[13px] leading-[16px] sm:leading-[18px] font-semibold text-[#D9D9D9] font-sans">
                       Trainer Name:
                     </label>
                     <span className="text-[10px] sm:text-[11px] text-[#8E8E93] font-sans">
-                      Badge name
+                      Top-left badge
                     </span>
                   </div>
                   <div className="relative rounded-[11px] bg-white/[0.05] hover:bg-white/[0.07] border border-white/[0.10] focus-within:border-[#0055D4]/60 transition-all duration-150">
                     <input
                       id="trainer-name-input"
                       type="text"
-                      placeholder="e.g., Red, Ash, Sarah..."
+                      placeholder="e.g., Ash, Tejavu..."
                       value={trainerName}
                       onChange={(e) => setTrainerName(e.target.value)}
                       maxLength={15}
@@ -238,28 +244,54 @@ export default function MessageModal({ onClose }) {
                   </div>
                 </div>
 
-                {/* Bio Field */}
+                {/* DOB Field */}
                 <div className="flex flex-col gap-1 sm:gap-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="trainer-bio-input" className="text-[12px] sm:text-[13px] leading-[16px] sm:leading-[18px] font-semibold text-[#D9D9D9] font-sans">
-                      Bio & Battle Stats:
+                    <label htmlFor="trainer-dob-input" className="text-[12px] sm:text-[13px] leading-[16px] sm:leading-[18px] font-semibold text-[#D9D9D9] font-sans">
+                      DOB:
                     </label>
                     <span className="text-[10px] sm:text-[11px] text-[#8E8E93] font-sans">
-                      Bottom banner
+                      Used for ID#
                     </span>
                   </div>
                   <div className="relative rounded-[11px] bg-white/[0.05] hover:bg-white/[0.07] border border-white/[0.10] focus-within:border-[#0055D4]/60 transition-all duration-150">
-                    <textarea
-                      id="trainer-bio-input"
-                      value={trainerBio}
-                      placeholder="e.g., Lvl 99 • Coffee summoner ☕"
-                      onChange={(e) => setTrainerBio(e.target.value)}
-                      maxLength={35}
-                      rows={2}
-                      className="w-full bg-transparent px-3.5 sm:px-4 pt-2.5 sm:pt-3.5 pb-6 sm:pb-7 text-[16px] sm:text-[15px] leading-[22px] text-white placeholder-[#727272] outline-none resize-none font-sans h-[80px] sm:h-[96px] overflow-y-auto"
+                    <input
+                      id="trainer-dob-input"
+                      type="text"
+                      placeholder="11 OCT 2016"
+                      value={trainerDob}
+                      onChange={(e) => setTrainerDob(e.target.value)}
+                      maxLength={14}
+                      className="w-full bg-transparent px-3.5 sm:px-4 py-2 sm:py-3 text-[16px] sm:text-[15px] leading-[22px] sm:leading-[20px] text-white placeholder-[#727272] outline-none font-sans pr-14 sm:pr-16"
                     />
-                    <div className={`absolute bottom-2 sm:bottom-2.5 right-3 text-[10px] sm:text-[11px] font-normal tabular-nums font-sans ${trainerBio.length >= 35 ? 'text-[#FF6961]/70' : 'text-[#727272]'}`}>
-                      {trainerBio.length} / 35
+                    <div className={`absolute right-3 sm:right-3.5 top-1/2 -translate-y-1/2 text-[10px] sm:text-[11px] font-normal tabular-nums font-sans ${trainerDob.length >= 14 ? 'text-[#FF6961]/70' : 'text-[#727272]'}`}>
+                      {trainerDob.length} / 14
+                    </div>
+                  </div>
+                </div>
+
+                {/* Main Pokémon Field */}
+                <div className="flex flex-col gap-1 sm:gap-1.5">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="trainer-main-input" className="text-[12px] sm:text-[13px] leading-[16px] sm:leading-[18px] font-semibold text-[#D9D9D9] font-sans">
+                      Main Pokémon:
+                    </label>
+                    <span className="text-[10px] sm:text-[11px] text-[#8E8E93] font-sans">
+                      Printed on Trainer ID
+                    </span>
+                  </div>
+                  <div className="relative rounded-[11px] bg-white/[0.05] hover:bg-white/[0.07] border border-white/[0.10] focus-within:border-[#0055D4]/60 transition-all duration-150">
+                    <input
+                      id="trainer-main-input"
+                      type="text"
+                      placeholder="e.g., Bulbasaur, Psyduck..."
+                      value={trainerMain}
+                      onChange={(e) => setTrainerMain(e.target.value)}
+                      maxLength={16}
+                      className="w-full bg-transparent px-3.5 sm:px-4 py-2 sm:py-3 text-[16px] sm:text-[15px] leading-[22px] sm:leading-[20px] text-white placeholder-[#727272] outline-none font-sans pr-14 sm:pr-16"
+                    />
+                    <div className={`absolute right-3 sm:right-3.5 top-1/2 -translate-y-1/2 text-[10px] sm:text-[11px] font-normal tabular-nums font-sans ${trainerMain.length >= 16 ? 'text-[#FF6961]/70' : 'text-[#727272]'}`}>
+                      {trainerMain.length} / 16
                     </div>
                   </div>
                 </div>

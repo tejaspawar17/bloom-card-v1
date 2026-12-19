@@ -79,7 +79,8 @@ export default function CardSubjectBox({
                   fontWeight: 400,
                   fontSize: 'clamp(21px, 8.2cqw, 34px)',
                   lineHeight: 'clamp(24px, 9.2cqw, 38px)',
-                  color: '#FF0000',
+                  color: '#CC1122',
+                  textShadow: '0 0.75px 0 rgba(255, 255, 255, 0.42)',
                   wordBreak: 'break-word',
                 }}
               />
@@ -91,7 +92,8 @@ export default function CardSubjectBox({
                   fontWeight: 400,
                   fontSize: 'clamp(21px, 8.2cqw, 34px)',
                   lineHeight: 'clamp(24px, 9.2cqw, 38px)',
-                  color: '#FF0000',
+                  color: '#CC1122',
+                  textShadow: '0 0.75px 0 rgba(255, 255, 255, 0.42)',
                   wordBreak: 'break-word',
                   textAlign: 'center',
                   whiteSpace: 'pre-wrap',

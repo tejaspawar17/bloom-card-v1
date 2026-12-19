@@ -96,6 +96,9 @@ export function encodeCardStateParam(state) {
     if (state.from) compact.f = state.from;
     if (state.trainerName) compact.tn = state.trainerName;
     if (state.trainerBio) compact.tb = state.trainerBio;
+    if (state.trainerDob) compact.td = state.trainerDob;
+    if (state.trainerMain) compact.tmn = state.trainerMain;
+    if (state.trainerExp) compact.te = state.trainerExp;
     if (state.stampEmoji && state.stampEmoji !== 'pleading-face') compact.se = state.stampEmoji;
     if (state.date) compact.d = state.date;
     if (state.time) compact.tm = state.time;
@@ -171,6 +174,9 @@ export function decodeCardStateParam(encoded) {
       from: c.f ?? '',
       trainerName: c.tn ?? '',
       trainerBio: c.tb ?? '',
+      trainerDob: c.td ?? '',
+      trainerMain: c.tmn ?? '',
+      trainerExp: c.te ?? '',
       stampEmoji: c.se || 'pleading-face',
       date: c.d || '',
       time: c.tm || '',

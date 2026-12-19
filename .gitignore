@@ -30,3 +30,8 @@ figma_*.json
 node*.json
 stamp_node.json
 *_tree.txt
+
+# Local chat archive exports (large / private)
+Bloom_Full_Antigravity_Chat_Archive.pdf
+chat-archive.html
+scripts/export-chat-history.mjs

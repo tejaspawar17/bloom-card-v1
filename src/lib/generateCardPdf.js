@@ -2,7 +2,7 @@ import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
 const GOOGLE_FONTS_CSS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Homemade+Apple&family=Vampiro+One&family=Syne+Tactile&family=Instrument+Serif:ital@0;1&display=swap';
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Vampiro+One&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap';
 
 let cachedFontEmbedCSS = null;
 let fontEmbedPromise = null;
@@ -198,28 +198,39 @@ async function prepareElementForMobileCapture(rootElement) {
   const allElements = [rootElement, ...Array.from(rootElement.querySelectorAll('*'))];
   const styleSnapshots = allElements.map((el) => {
     const cs = window.getComputedStyle(el);
+    const cls = typeof el.className === 'string' ? el.className : '';
+    const hasInsetCqw = /(?:^|\s)-?inset-\[[^\]]*cqw/.test(cls);
+    const computed = {
+      width: cs.width,
+      height: cs.height,
+      fontSize: cs.fontSize,
+      lineHeight: cs.lineHeight,
+      letterSpacing: cs.letterSpacing,
+      boxShadow: cs.boxShadow,
+      borderTopWidth: cs.borderTopWidth,
+      borderRightWidth: cs.borderRightWidth,
+      borderBottomWidth: cs.borderBottomWidth,
+      borderLeftWidth: cs.borderLeftWidth,
+      borderTopLeftRadius: cs.borderTopLeftRadius,
+      borderTopRightRadius: cs.borderTopRightRadius,
+      borderBottomRightRadius: cs.borderBottomRightRadius,
+      borderBottomLeftRadius: cs.borderBottomLeftRadius,
+      paddingTop: cs.paddingTop,
+      paddingRight: cs.paddingRight,
+      paddingBottom: cs.paddingBottom,
+      paddingLeft: cs.paddingLeft,
+    };
+
+    if (hasInsetCqw || /(?:^|\s)-?top-\[[^\]]*cqw/.test(cls)) computed.top = cs.top;
+    if (hasInsetCqw || /(?:^|\s)-?right-\[[^\]]*cqw/.test(cls)) computed.right = cs.right;
+    if (hasInsetCqw || /(?:^|\s)-?bottom-\[[^\]]*cqw/.test(cls)) computed.bottom = cs.bottom;
+    if (hasInsetCqw || /(?:^|\s)-?left-\[[^\]]*cqw/.test(cls)) computed.left = cs.left;
+    if (/(?:^|\s)-?translate-[xy]-\[[^\]]*cqw/.test(cls)) computed.translate = cs.translate;
+
     return {
       el,
       originalStyleAttr: el.getAttribute('style'),
-      computed: {
-        width: cs.width,
-        height: cs.height,
-        fontSize: cs.fontSize,
-        lineHeight: cs.lineHeight,
-        letterSpacing: cs.letterSpacing,
-        borderTopWidth: cs.borderTopWidth,
-        borderRightWidth: cs.borderRightWidth,
-        borderBottomWidth: cs.borderBottomWidth,
-        borderLeftWidth: cs.borderLeftWidth,
-        borderTopLeftRadius: cs.borderTopLeftRadius,
-        borderTopRightRadius: cs.borderTopRightRadius,
-        borderBottomRightRadius: cs.borderBottomRightRadius,
-        borderBottomLeftRadius: cs.borderBottomLeftRadius,
-        paddingTop: cs.paddingTop,
-        paddingRight: cs.paddingRight,
-        paddingBottom: cs.paddingBottom,
-        paddingLeft: cs.paddingLeft,
-      },
+      computed,
       isContainer: cs.containerType && cs.containerType !== 'normal',
     };
   });
@@ -236,7 +247,7 @@ async function prepareElementForMobileCapture(rootElement) {
     });
 
     Object.entries(computed).forEach(([prop, val]) => {
-      if (val && val !== '0px' && val !== 'normal' && val !== 'auto') {
+      if (val && val !== '0px' && val !== 'normal' && val !== 'auto' && val !== 'none') {
         el.style[prop] = val;
       }
     });

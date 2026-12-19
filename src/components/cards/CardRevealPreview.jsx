@@ -48,6 +48,8 @@ export default function CardRevealPreview({
 }) {
   const { state, flower } = useCard();
   const timersRef = React.useRef([]);
+  const isMountedRef = React.useRef(true);
+  const isRequestingPermissionRef = React.useRef(false);
   const addTimeout = (fn, delay) => {
     const id = setTimeout(fn, delay);
     timersRef.current.push(id);
@@ -59,7 +61,11 @@ export default function CardRevealPreview({
   };
 
   useEffect(() => {
-    return () => clearTimers();
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      clearTimers();
+    };
   }, []);
 
   const [revealStage, setRevealStage] = useState('idle'); // 'idle' | 'charging' | 'slamming' | 'revealed'
@@ -172,17 +178,26 @@ export default function CardRevealPreview({
     };
   }, [revealStage]);
 
-  const requestGyroPermission = () => {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission().catch(() => {});
+  const requestGyroPermission = async () => {
+    if (
+      typeof DeviceOrientationEvent === 'undefined' ||
+      typeof DeviceOrientationEvent.requestPermission !== 'function'
+    ) {
+      return false;
     }
+
+    const start = Date.now();
+    try {
+      await DeviceOrientationEvent.requestPermission();
+    } catch {
+      // Proceed even if permission is denied or dismissed so the recipient can still open the card
+    }
+    // True when a native iOS permission prompt actually paused execution
+    return Date.now() - start > 100;
   };
 
-  const handleReveal = () => {
-    if (revealStage !== 'idle') return;
-
-    // Prompt user gesture permission for DeviceOrientation on iOS 13+
-    requestGyroPermission();
+  const startRevealSequence = () => {
+    if (!isMountedRef.current) return;
 
     setRevealStage('charging');
 
@@ -216,9 +231,27 @@ export default function CardRevealPreview({
     }, 650);
   };
 
+  const handleReveal = async () => {
+    if (revealStage !== 'idle' || isRequestingPermissionRef.current) return;
+
+    isRequestingPermissionRef.current = true;
+    // Prompt user gesture permission for DeviceOrientation on iOS 13+ before starting reveal
+    const promptShown = await requestGyroPermission();
+    isRequestingPermissionRef.current = false;
+
+    if (!isMountedRef.current) return;
+
+    if (promptShown) {
+      // Let iOS finish fading out its dimmed permission overlay before Frame 1
+      addTimeout(startRevealSequence, 150);
+    } else {
+      startRevealSequence();
+    }
+  };
+
   const handleReplay = () => {
     clearTimers();
-    requestGyroPermission();
+    isRequestingPermissionRef.current = false;
     setIsFlipped(false);
     setIsShockwave(false);
     setIsFlashing(false);
@@ -229,7 +262,7 @@ export default function CardRevealPreview({
   };
 
   const handleToggleFlip = () => {
-    requestGyroPermission();
+    void requestGyroPermission();
     setMousePos({ x: 0, y: 0 });
     setIsFlipped(prev => !prev);
   };
@@ -387,7 +420,7 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'pokemon' ? 'auto' : 'none'
         }}
       >
-        <PokemonCardFront onOpenEditTitle={null} isPreview={true} />
+        <PokemonCardFront onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
       </div>
       <div 
         className="absolute inset-0"
@@ -396,7 +429,7 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'metallic' ? 'auto' : 'none'
         }}
       >
-        <MetallicCardFront onOpenEditTitle={null} isPreview={true} />
+        <MetallicCardFront onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
       </div>
       <div 
         className="absolute inset-0"
@@ -405,7 +438,7 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'paper' ? 'auto' : 'none'
         }}
       >
-        <PaperCardFront state={state} flower={flower} onOpenEditTitle={null} isPreview={true} />
+        <PaperCardFront state={state} flower={flower} onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
       </div>
     </div>
   );
@@ -428,7 +461,7 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'metallic' ? 'auto' : 'none'
         }}
       >
-        <MetallicCardBack onOpenEditMessage={null} isPreview={true} />
+        <MetallicCardBack onOpenEditMessage={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
       </div>
       <div 
         className="absolute inset-0"
@@ -437,7 +470,7 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'paper' ? 'auto' : 'none'
         }}
       >
-        <PaperCardBack onOpenEditMessage={null} isPreview={true} />
+        <PaperCardBack onOpenEditMessage={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
       </div>
     </div>
   );

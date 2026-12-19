@@ -5,11 +5,18 @@ import { FlowerInfoPill } from '@/components/card/FlowerInfoPill';
 import { DraggableSticker } from '@/components/card/DraggableSticker';
 import { useCard } from '@/context/CardContext';
 
-export function PaperCardFront({ state: propState, flower: propFlower, onOpenEditTitle, onOpenQuickPicker, isPreview = false }: any) {
+export function PaperCardFront({ state: propState, flower: propFlower, onOpenEditTitle, onOpenQuickPicker, isPreview = false, holoTilt = null }: any) {
   const cardContext = useCard();
   const state = propState || cardContext?.state;
   const flower = propFlower || cardContext?.flower;
   const selectedFlower = flower || { name: 'Blue Hydrangea', image: '/assets/flower-illustrations/hydrangea.png' };
+
+  const hasTilt = Boolean(holoTilt);
+  const tiltX = hasTilt ? Math.max(-0.6, Math.min(0.6, holoTilt.x || 0)) : 0;
+  const tiltY = hasTilt ? Math.max(-0.6, Math.min(0.6, holoTilt.y || 0)) : 0;
+  const glareX = 50 + tiltX * 85;
+  const glareY = 50 + tiltY * 85;
+  const tiltIntensity = Math.min(1, Math.hypot(tiltX, tiltY) * 1.5);
 
   return (
     <div 
@@ -76,6 +83,36 @@ export function PaperCardFront({ state: propState, flower: propFlower, onOpenEdi
             />
           </AnimatePresence>
         </div>
+
+        {/* Cotton Watercolor Paper Tooth (<img> ensures print-sheet capture pre-rasterizes it) */}
+        <img
+          src="/assets/polaroid-defaults/paper_texture.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none no-callout mix-blend-multiply opacity-[0.22] z-[5]"
+          draggable={false}
+        />
+
+        {/* Letterpress Debossed Inner Plate Shadow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none z-[6]"
+          style={{
+            boxShadow: 'inset 0 1px 4px rgba(45, 35, 20, 0.24), inset 0 0 0 1px rgba(45, 35, 20, 0.08)',
+          }}
+        />
+
+        {/* Soft Warm Matte Sunlight Roll (active only during tilt preview / reveal) */}
+        {hasTilt && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[7]"
+            style={{
+              opacity: 0.20 + tiltIntensity * 0.18,
+              background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 248, 232, 0.78) 0%, rgba(255, 240, 210, 0.22) 44%, transparent 76%)`,
+            }}
+          />
+        )}
 
         {/* Bottom Stamp Overlay (Coordinates 100% UNTOUCHED) */}
         <div 

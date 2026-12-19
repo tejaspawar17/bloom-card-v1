@@ -218,6 +218,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
             onOpenEditTitle={preview ? null : onOpenEditTitle} 
             onOpenQuickPicker={preview ? null : handleOpenQuickPicker}
             isPreview={preview} 
+            holoTilt={preview ? mousePos : null}
           />
         </div>
         <div 
@@ -231,6 +232,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
             onOpenEditTitle={preview ? null : onOpenEditTitle} 
             onOpenQuickPicker={preview ? null : handleOpenQuickPicker}
             isPreview={preview} 
+            holoTilt={preview ? mousePos : null}
           />
         </div>
         <div 
@@ -246,6 +248,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
             onOpenEditTitle={preview ? null : onOpenEditTitle} 
             onOpenQuickPicker={preview ? null : handleOpenQuickPicker}
             isPreview={preview} 
+            holoTilt={preview ? mousePos : null}
           />
         </div>
       </div>
@@ -279,6 +282,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
             onOpenEditMessage={preview ? null : onOpenEditMessage} 
             onOpenQuickPicker={preview ? null : handleOpenQuickPicker}
             isPreview={preview} 
+            holoTilt={preview ? mousePos : null}
           />
         </div>
         <div 
@@ -292,6 +296,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
             onOpenEditMessage={preview ? null : onOpenEditMessage} 
             onOpenQuickPicker={preview ? null : handleOpenQuickPicker}
             isPreview={preview} 
+            holoTilt={preview ? mousePos : null}
           />
         </div>
       </div>

@@ -611,6 +611,27 @@
   transform: scale(0.95);
 }
 
+@keyframes trainerSealHoloSweep {
+  0%, 100% {
+    transform: translate3d(-135%, 0, 0) rotate(24deg);
+  }
+  50% {
+    transform: translate3d(135%, 0, 0) rotate(24deg);
+  }
+}
+
+.trainer-seal-holo-sweep {
+  animation: trainerSealHoloSweep 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer-seal-holo-sweep {
+    animation: none;
+    transform: translate3d(-15%, 0, 0) rotate(24deg);
+  }
+}
+
 
 
 
