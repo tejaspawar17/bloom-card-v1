@@ -1,11 +1,10 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import "./VerticalCardSelector.css";
-
 const springTransition = {
   type: "spring",
-  stiffness: 400,
-  damping: 30,
+  stiffness: 450,
+  damping: 38,
   mass: 1
 };
 
@@ -16,6 +15,7 @@ export default function VerticalCardSelector({
   onValueChange,
   value,
   segments = [],
+  layoutId = "vertical-segmented-bg",
 }) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const buttonRefs = useRef([]);
@@ -57,9 +57,7 @@ export default function VerticalCardSelector({
         {segments.map((segment, index) => {
           const isSelected = segment.value === selectedValue;
           return (
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            <button
               key={segment.value}
               type="button"
               role="radio"
@@ -75,7 +73,7 @@ export default function VerticalCardSelector({
             >
               {isSelected && (
                 <motion.div
-                  layoutId="vertical-segmented-bg"
+                  layoutId={layoutId}
                   className="absolute inset-0 rounded-[100px] bg-[#3a3a3c] pointer-events-none"
                   transition={springTransition}
                 />
@@ -93,7 +91,7 @@ export default function VerticalCardSelector({
                   />
                 )}
               </div>
-            </motion.button>
+            </button>
           );
         })}
       </div>

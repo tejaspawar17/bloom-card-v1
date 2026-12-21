@@ -313,7 +313,7 @@ export default function MobileQuickPickerPopover({ mode, onSelectMode, onClose }
       return (
         <motion.button
           whileTap={{ scale: 0.96 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 35, mass: 0.8 }}
           key={occ.id}
           type="button"
           data-active={isSelected}
@@ -324,7 +324,7 @@ export default function MobileQuickPickerPopover({ mode, onSelectMode, onClose }
             })
           }
           className={cn(
-            'inline-flex items-center justify-center gap-1.5 h-[36px] px-3.5 py-1 rounded-full font-sans text-[12.5px] leading-[16px] tracking-[-0.015em] font-medium transition-all duration-150 cursor-pointer outline-none select-none whitespace-nowrap snap-center',
+            'inline-flex items-center justify-center gap-1.5 h-[36px] px-3.5 py-1 rounded-full font-sans text-[12.5px] leading-[16px] tracking-[-0.015em] font-medium transition-colors duration-150 cursor-pointer outline-none select-none whitespace-nowrap snap-center',
             isSelected
               ? 'bg-[#0088FF] text-white shadow-sm'
               : 'bg-[rgba(114,114,114,0.14)] text-[rgba(229,229,234,0.78)] hover:bg-[rgba(153,153,153,0.22)] hover:text-white'
@@ -582,7 +582,7 @@ export default function MobileQuickPickerPopover({ mode, onSelectMode, onClose }
       initial={{ opacity: 0, y: 14, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 28, mass: 0.75 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 34, mass: 0.8 }}
       onClick={(e) => e.stopPropagation()}
       className="flex flex-col items-center select-none z-40"
     >
@@ -605,10 +605,9 @@ export default function MobileQuickPickerPopover({ mode, onSelectMode, onClose }
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={title}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.14, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -3, transition: { duration: 0.08, ease: [0.32, 0, 0.67, 0] } }}
               className="text-[15px] font-semibold text-white/85 tracking-[-0.02em] font-sans truncate"
             >
               {title}
@@ -652,10 +651,9 @@ export default function MobileQuickPickerPopover({ mode, onSelectMode, onClose }
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={effectiveMode}
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, x: 6 }}
+              animate={{ opacity: 1, x: 0, transition: { duration: 0.15, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, x: -6, transition: { duration: 0.09, ease: [0.32, 0, 0.67, 0] } }}
             >
               <div
                 ref={scrollRef}

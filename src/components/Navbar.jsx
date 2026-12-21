@@ -6,15 +6,21 @@ const GLASS_SHADOW = "0px 8px 15px 0px rgba(0, 0, 0, 0.1), 0px 0px 0px 0.5px rgb
 
 function NavTab({ children, isActive, onClick }) {
   return (
-    <div className="relative flex items-center justify-center w-[84px] h-[49px] xl:w-[86px] xl:h-[50px] 2xl:w-[90px] 2xl:h-[54px]">
+    <div className="group relative flex items-center justify-center w-[84px] h-[49px] xl:w-[86px] xl:h-[50px] 2xl:w-[90px] 2xl:h-[54px]">
       {/* The Glowing Gradient Background */}
-      <div className="absolute -inset-x-2 -inset-y-1.5 z-0 rounded-[500px] blur-[10px] pointer-events-none opacity-85" style={{ background: "radial-gradient(ellipse at center, rgba(134, 183, 90, 0.90) 0%, rgba(113, 157, 83, 0.65) 45%, rgba(79, 121, 62, 0.35) 75%, transparent 100%)" }}></div>
+      <div
+        className={clsx(
+          "absolute -inset-x-2 -inset-y-1.5 z-0 rounded-[500px] blur-[10px] pointer-events-none transition-opacity duration-300",
+          isActive ? "opacity-95" : "opacity-40 group-hover:opacity-65"
+        )}
+        style={{ background: "radial-gradient(ellipse at center, rgba(134, 183, 90, 0.90) 0%, rgba(113, 157, 83, 0.65) 45%, rgba(79, 121, 62, 0.35) 75%, transparent 100%)" }}
+      ></div>
       
       {/* The Glass Button */}
       <button
         type="button"
         onClick={onClick}
-        className="relative z-10 w-[74px] h-[41px] xl:w-[74px] xl:h-[42px] 2xl:w-[76px] 2xl:h-[44px] rounded-[1000px] flex items-center justify-center cursor-pointer select-none transition-all outline-none active:scale-95"
+        className="relative z-10 w-[74px] h-[41px] xl:w-[74px] xl:h-[42px] 2xl:w-[76px] 2xl:h-[44px] rounded-[1000px] flex items-center justify-center cursor-pointer select-none transition-transform duration-150 ease-out outline-none active:scale-95"
         style={{
           background: "rgba(14, 14, 14, 0.8)",
           backdropFilter: "blur(20px)",
@@ -46,7 +52,7 @@ function BloomTab({ children, onClick }) {
       <button
         type="button"
         onClick={onClick}
-        className="relative z-10 w-[114px] h-[46px] xl:w-[116px] xl:h-[48px] 2xl:w-[120px] 2xl:h-[50px] rounded-[1000px] flex flex-row items-center justify-center cursor-pointer select-none outline-none active:scale-95"
+        className="relative z-10 w-[114px] h-[46px] xl:w-[116px] xl:h-[48px] 2xl:w-[120px] 2xl:h-[50px] rounded-[1000px] flex flex-row items-center justify-center cursor-pointer select-none transition-transform duration-150 ease-out outline-none active:scale-95"
         style={{
           background: "rgba(14, 14, 14, 0.8)",
           backdropFilter: "blur(20px)",

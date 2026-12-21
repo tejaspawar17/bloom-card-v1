@@ -4,8 +4,8 @@ import "./GlassSegmentedControl.css";
 
 const springTransition = {
   type: "spring",
-  stiffness: 400,
-  damping: 30,
+  stiffness: 450,
+  damping: 38,
   mass: 1
 };
 
@@ -59,9 +59,7 @@ export default function GlassSegmentedControl({
         {segments.map((segment, index) => {
           const isSelected = segment.value === selectedValue;
           return (
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            <button
               key={segment.slotKey ?? segment.value}
               type="button"
               role="radio"
@@ -106,7 +104,7 @@ export default function GlassSegmentedControl({
                   />
                 )}
               </div>
-            </motion.button>
+            </button>
           );
         })}
       </div>

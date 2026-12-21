@@ -4,8 +4,18 @@ import { PostageStampNote } from '@/components/bloom/overlays/PostageStampNote';
 import { FlowerInfoPill } from '@/components/card/FlowerInfoPill';
 import { DraggableSticker } from '@/components/card/DraggableSticker';
 import { useCard } from '@/context/CardContext';
+import CardParticleReveal from '@/components/cards/CardParticleReveal';
 
-export function PaperCardFront({ state: propState, flower: propFlower, onOpenEditTitle, onOpenQuickPicker, isPreview = false, holoTilt = null }: any) {
+export function PaperCardFront({
+  state: propState,
+  flower: propFlower,
+  onOpenEditTitle,
+  onOpenQuickPicker,
+  isPreview = false,
+  holoTilt = null,
+  artworkRevealPhase = null,
+  artworkRevealRunId = 0,
+}: any) {
   const cardContext = useCard();
   const state = propState || cardContext?.state;
   const flower = propFlower || cardContext?.flower;
@@ -50,7 +60,7 @@ export function PaperCardFront({ state: propState, flower: propFlower, onOpenEdi
         }}
       >
         {/* Pure-Opacity Crossfade Artwork Container (180ms) */}
-        <div 
+        <div
           className="absolute inset-0 w-full h-full overflow-hidden isolate"
           style={{ 
             isolation: 'isolate', 
@@ -93,6 +103,17 @@ export function PaperCardFront({ state: propState, flower: propFlower, onOpenEdi
           draggable={false}
         />
 
+        {/* Opt-in fractal noise ASCII dissolve over #000000 + grid (covers flower, paper texture, & title card) */}
+        {artworkRevealPhase !== null && (
+          <CardParticleReveal
+            phase={artworkRevealPhase}
+            runId={artworkRevealRunId}
+            artworkSrc={selectedFlower.image}
+            durationMs={1550}
+            style={{ zIndex: 25 }}
+          />
+        )}
+
         {/* Soft Warm Matte Sunlight Roll (active only during tilt preview / reveal) */}
         {hasTilt && (
           <div
@@ -105,16 +126,16 @@ export function PaperCardFront({ state: propState, flower: propFlower, onOpenEdi
           />
         )}
 
-        {/* Bottom Stamp Overlay (Coordinates 100% UNTOUCHED) */}
-        <div 
+        {/* Bottom Stamp Overlay */}
+        <div
           onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-[clamp(7px,2.7cqw,10px)] inset-x-0 flex justify-center z-20 antialiased"
+          className="absolute bottom-[clamp(7px,2.7cqw,10px)] inset-x-0 flex justify-center z-20 antialiased pointer-events-auto"
           style={{ WebkitFontSmoothing: 'antialiased', MozOsxFontSmoothing: 'grayscale' }}
         >
-          <PostageStampNote 
-            message={state?.subject ?? ''} 
-            recipient={state?.to || 'Aayush'} 
-            onEdit={onOpenEditTitle} 
+          <PostageStampNote
+            message={state?.subject ?? ''}
+            recipient={state?.to || 'Aayush'}
+            onEdit={onOpenEditTitle}
             isPreview={isPreview}
           />
         </div>

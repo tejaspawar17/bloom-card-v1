@@ -6,10 +6,19 @@ import { Polaroid, CardMessageBox } from '@/components/ui';
 import { EmojiStamp } from '@/components/card/EmojiStamp';
 import TertiaryLiquidGlassButton from '@/components/ui/TertiaryLiquidGlassButton';
 import { STICKERS } from '@/data/cardData';
+import CardParticleReveal from '@/components/cards/CardParticleReveal';
 
-export function PokemonCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview = false, holoTilt = null }) {
+export function PokemonCardFront({
+  onOpenEditTitle,
+  onOpenQuickPicker,
+  isPreview = false,
+  holoTilt = null,
+  artworkRevealPhase = null,
+  artworkRevealRunId = 0,
+}) {
   const { state, pokemonCard } = useCard();
   const holoUid = React.useId();
+  const artworkSrc = pokemonCard?.image || '/pokemon/001-003-squirtle.png';
 
   const hasTilt = Boolean(holoTilt);
   const tiltX = hasTilt ? Math.max(-0.6, Math.min(0.6, holoTilt.x || 0)) : 0;
@@ -127,6 +136,22 @@ export function PokemonCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview
           <path d="M64 96 L65.3 100.7 L70 102 L65.3 103.3 L64 108 L62.7 103.3 L58 102 L62.7 100.7 Z" fill="#FFFFFF" opacity="0.44" />
         </svg>
       </div>
+
+      {/* Opt-in fractal noise ASCII dissolve over #000000 + grid (covers BOTH Pokémon artwork & holo layer) */}
+      {artworkRevealPhase !== null && (
+        <div
+          aria-hidden="true"
+          className="absolute top-[9.8%] left-[7.6%] w-[84.8%] h-[37.7%] rounded-[3px] overflow-hidden z-[8] pointer-events-none"
+        >
+          <CardParticleReveal
+            phase={artworkRevealPhase}
+            runId={artworkRevealRunId}
+            artworkSrc={artworkSrc}
+            cropRect={{ x: 0.076, y: 0.098, w: 0.848, h: 0.377 }}
+            durationMs={1550}
+          />
+        </div>
+      )}
 
       {/* Layer 4: Live Tilt Specular Rainbow Glare (active only during tilt preview / reveal) */}
       {hasTilt && (

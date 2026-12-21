@@ -69,6 +69,8 @@ export default function CardRevealPreview({
   }, []);
 
   const [revealStage, setRevealStage] = useState('idle'); // 'idle' | 'charging' | 'slamming' | 'revealed'
+  const [artworkRevealPhase, setArtworkRevealPhase] = useState('hidden'); // 'hidden' | 'weaving' | 'done'
+  const [revealRunId, setRevealRunId] = useState(0);
   const [isShockwave, setIsShockwave] = useState(false);
   const [isFlashing, setIsFlashing] = useState(false);
   const [isHeroSeal, setIsHeroSeal] = useState(false);
@@ -199,9 +201,12 @@ export default function CardRevealPreview({
   const startRevealSequence = () => {
     if (!isMountedRef.current) return;
 
+    clearTimers();
+    setArtworkRevealPhase('hidden');
+    setRevealRunId((n) => n + 1);
     setRevealStage('charging');
 
-    // Phase 1: Tension Shake & Charging (650ms)
+    // Phase 1: Exact live Tension Shake & Charging (650ms)
     addTimeout(() => {
       setRevealStage('slamming');
       setIsFlashing(true);
@@ -224,10 +229,16 @@ export default function CardRevealPreview({
         addTimeout(() => setIsShockwave(false), 600);
       }, 320);
 
-      // Enter interactive revealed state
+      // Trigger gentle 1550ms watercolor fractal ASCII bloom right as card lands
       addTimeout(() => {
+        setArtworkRevealPhase('weaving');
+      }, 480);
+
+      // Clear artwork veil cleanly & fade in Replay/Rotate controls once the bloom finishes (480 + 1570 = 2050ms)
+      addTimeout(() => {
+        setArtworkRevealPhase('done');
         setRevealStage('revealed');
-      }, 700);
+      }, 2050);
     }, 650);
   };
 
@@ -252,6 +263,7 @@ export default function CardRevealPreview({
   const handleReplay = () => {
     clearTimers();
     isRequestingPermissionRef.current = false;
+    setArtworkRevealPhase('hidden');
     setIsFlipped(false);
     setIsShockwave(false);
     setIsFlashing(false);
@@ -420,7 +432,13 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'pokemon' ? 'auto' : 'none'
         }}
       >
-        <PokemonCardFront onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
+        <PokemonCardFront
+          onOpenEditTitle={null}
+          isPreview={true}
+          holoTilt={revealStage === 'slamming' || isRevealed ? mousePos : null}
+          artworkRevealPhase={state.cardType === 'pokemon' ? artworkRevealPhase : null}
+          artworkRevealRunId={revealRunId}
+        />
       </div>
       <div 
         className="absolute inset-0"
@@ -429,7 +447,13 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'metallic' ? 'auto' : 'none'
         }}
       >
-        <MetallicCardFront onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
+        <MetallicCardFront
+          onOpenEditTitle={null}
+          isPreview={true}
+          holoTilt={revealStage === 'slamming' || isRevealed ? mousePos : null}
+          artworkRevealPhase={state.cardType === 'metallic' ? artworkRevealPhase : null}
+          artworkRevealRunId={revealRunId}
+        />
       </div>
       <div 
         className="absolute inset-0"
@@ -438,7 +462,15 @@ export default function CardRevealPreview({
           pointerEvents: state.cardType === 'paper' ? 'auto' : 'none'
         }}
       >
-        <PaperCardFront state={state} flower={flower} onOpenEditTitle={null} isPreview={true} holoTilt={isRevealed ? mousePos : null} />
+        <PaperCardFront
+          state={state}
+          flower={flower}
+          onOpenEditTitle={null}
+          isPreview={true}
+          holoTilt={revealStage === 'slamming' || isRevealed ? mousePos : null}
+          artworkRevealPhase={state.cardType === 'paper' ? artworkRevealPhase : null}
+          artworkRevealRunId={revealRunId}
+        />
       </div>
     </div>
   );
@@ -601,12 +633,14 @@ export default function CardRevealPreview({
             {/* Card Presentation Container (Pure 3D without flattening filter) */}
             <motion.div
               className="w-full h-full relative cursor-pointer"
-              style={{ transformStyle: 'preserve-3d', willChange: isRevealed ? 'transform' : 'auto' }}
+              style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
               animate={
                 revealStage === 'idle'
                   ? {
                       y: [0, -8, 0],
                       scale: 1,
+                      x: 0,
+                      rotateZ: 0,
                       rotateY: 180,
                       rotateX: 0,
                     }
@@ -623,6 +657,7 @@ export default function CardRevealPreview({
                   : revealStage === 'slamming'
                   ? {
                       rotateY: [180, 0],
+                      rotateX: 0,
                       scale: [0.92, 1.30, 1.0],
                       y: [4, -20, 0],
                       x: 0,
@@ -632,6 +667,8 @@ export default function CardRevealPreview({
                   : {
                       scale: 1,
                       y: 0,
+                      x: 0,
+                      rotateZ: 0,
                       rotateY: (isFlipped ? 180 : 0) + (mousePos.x * 28),
                       rotateX: -(mousePos.y * 28),
                       boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
@@ -652,10 +689,10 @@ export default function CardRevealPreview({
                   : revealStage === 'slamming'
                   ? {
                       rotateY: { duration: 0.55, ease: [0.2, 0.8, 0.2, 1] },
-                      scale: { 
-                        times: [0, 0.6, 1], 
-                        duration: 0.65, 
-                        ease: ['easeOut', [0.16, 1, 0.3, 1]] 
+                      scale: {
+                        times: [0, 0.6, 1],
+                        duration: 0.65,
+                        ease: ['easeOut', [0.16, 1, 0.3, 1]],
                       },
                       y: { times: [0, 0.6, 1], duration: 0.65 },
                     }
@@ -673,20 +710,22 @@ export default function CardRevealPreview({
                 }
               }}
             >
-              {/* Dynamic Lighting Glare matching the tilt (Pokemon TCG effect) */}
-              {revealStage === 'revealed' && (
-                <div 
-                  className={`absolute inset-0 z-50 pointer-events-none ${state.cardType === 'paper' ? 'rounded-none' : 'rounded-[16px]'} mix-blend-overlay opacity-50`}
-                  style={{
-                    background: `radial-gradient(circle at ${mousePos.x * 100 + 50}% ${mousePos.y * 100 + 50}%, rgba(255,255,255,0.75) 0%, transparent 60%)`,
-                    transform: 'translateZ(2px)'
-                  }}
-                />
-              )}
-              {/* Front Card Face (Revealed Flower Artwork) */}
+              {/* Dynamic Lighting Glare matching the tilt (Pokemon TCG effect) — kept mounted to avoid 3D layer snap */}
+              <div 
+                className={`absolute inset-0 z-50 pointer-events-none ${state.cardType === 'paper' ? 'rounded-none' : 'rounded-[16px]'} mix-blend-overlay transition-opacity duration-300 ${
+                  revealStage === 'revealed' ? 'opacity-50' : 'opacity-0'
+                }`}
+                style={{
+                  background: `radial-gradient(circle at ${mousePos.x * 100 + 50}% ${mousePos.y * 100 + 50}%, rgba(255,255,255,0.75) 0%, transparent 60%)`,
+                  transform: 'translateZ(2px)'
+                }}
+              />
+              {/* Front Card Face (Revealed Artwork — flower/illustration weaves in via CardParticleReveal) */}
               <div 
                 className={`absolute inset-0 ${state.cardType === 'paper' ? 'rounded-none' : 'rounded-[16px]'} ${
-                  (revealStage === 'revealed' && !isFlipped) ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
+                  (revealStage === 'revealed' && !isFlipped) ? 'pointer-events-auto' : 'pointer-events-none'
+                } ${
+                  (revealStage === 'slamming' || (revealStage === 'revealed' && !isFlipped)) ? 'z-10' : 'z-0'
                 }`}
                 style={{ 
                   backfaceVisibility: 'hidden', 
@@ -700,7 +739,7 @@ export default function CardRevealPreview({
               {/* Back Card Face: Mystery Pack when unrevealed, Personal Letter when revealed */}
               <div 
                 className={`absolute inset-0 ${state.cardType === 'paper' ? 'rounded-none' : 'rounded-[16px]'} ${
-                  (revealStage !== 'revealed' || isFlipped) ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
+                  (revealStage === 'idle' || revealStage === 'charging' || (revealStage === 'revealed' && isFlipped)) ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
                 }`}
                 style={{ 
                   backfaceVisibility: 'hidden', 

@@ -7,6 +7,7 @@ import TertiaryLiquidGlassButton from '@/components/ui/TertiaryLiquidGlassButton
 import { EmojiStamp } from '@/components/card/EmojiStamp';
 import { PolaroidFrame } from '@/components/card/PolaroidFrame';
 import { FlowerNameBadge, FlowerUsecaseBadge, Polaroid, Stamp, CardSubjectBox, CardMessageBox } from '@/components/ui';
+import CardParticleReveal from '@/components/cards/CardParticleReveal';
 
 function computeTiltMetrics(holoTilt) {
   const hasTilt = Boolean(holoTilt);
@@ -22,9 +23,17 @@ function computeTiltMetrics(holoTilt) {
   };
 }
 
-export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPreview = false, holoTilt = null }) {
+export function MetallicCardFront({
+  onOpenEditTitle,
+  onOpenQuickPicker,
+  isPreview = false,
+  holoTilt = null,
+  artworkRevealPhase = null,
+  artworkRevealRunId = 0,
+}) {
   const { state, flower } = useCard();
   const { hasTilt, bgPosX, bgPosY, glareX, glareY, tiltIntensity } = computeTiltMetrics(holoTilt);
+  const artworkSrc = flower?.image || '/assets/flower-illustrations/white_tulip.png';
 
   return (
     <div 
@@ -46,8 +55,8 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
       >
         <AnimatePresence initial={false}>
           <motion.img
-            key={flower?.image || '/assets/flower-illustrations/white_tulip.png'}
-            src={flower?.image || '/assets/flower-illustrations/white_tulip.png'}
+            key={artworkSrc}
+            src={artworkSrc}
             alt="Metallic Card Flower"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -104,11 +113,23 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
         }}
       />
 
+      {/* Opt-in fractal noise ASCII dissolve over #000000 + grid (covers flower, pewter texture, & title card) */}
+      {artworkRevealPhase !== null && (
+        <div className="absolute inset-[clamp(10px,3.3cqw,12px)] overflow-hidden rounded-none pointer-events-none z-[35]">
+          <CardParticleReveal
+            phase={artworkRevealPhase}
+            runId={artworkRevealRunId}
+            artworkSrc={artworkSrc}
+            durationMs={1550}
+          />
+        </div>
+      )}
+
       {/* Silver Frame Overlay */}
       <img 
         src="/assets/polaroid-defaults/metallic_frame.png" 
         alt="" 
-        className="absolute inset-0 w-full h-full pointer-events-none select-none no-callout z-20" 
+        className="absolute inset-0 w-full h-full rounded-[16px] pointer-events-none select-none no-callout z-20" 
         style={{
           transform: 'translate3d(0, 0, 0)',
           WebkitTransform: 'translate3d(0, 0, 0)',
@@ -121,7 +142,7 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
       {/* Anisotropic Brushed-Chrome Diagonal Band */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none mix-blend-overlay z-[22]"
+        className="absolute inset-0 rounded-[16px] pointer-events-none mix-blend-overlay z-[22]"
         style={{
           opacity: 0.48 + tiltIntensity * 0.24,
           backgroundImage:
@@ -136,7 +157,7 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
         src="/assets/pokemon-back/card-foil.png"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none no-callout mix-blend-soft-light opacity-[0.16] z-[23]"
+        className="absolute inset-0 w-full h-full rounded-[16px] object-cover pointer-events-none select-none no-callout mix-blend-soft-light opacity-[0.16] z-[23]"
         draggable={false}
       />
 
@@ -144,7 +165,7 @@ export function MetallicCardFront({ onOpenEditTitle, onOpenQuickPicker, isPrevie
       {hasTilt && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[24]"
+          className="absolute inset-0 rounded-[16px] pointer-events-none mix-blend-soft-light z-[24]"
           style={{
             opacity: 0.38 + tiltIntensity * 0.42,
             background: `radial-gradient(ellipse 65% 45% at ${glareX}% ${glareY}%, rgba(255,255,255,0.95) 0%, rgba(225,238,255,0.42) 32%, rgba(255,244,218,0.18) 54%, transparent 74%)`,

@@ -275,18 +275,12 @@ function AppShell() {
         /* Full App Content: Enters seamlessly using existing Bloom optical blur transition */
         <motion.div
           key="app-shell"
-          variants={pageVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          className="relative min-h-screen overflow-y-auto overflow-x-hidden flex flex-col justify-between bg-black text-white selection:bg-blue-600 selection:text-white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+          className="relative min-h-[100dvh] overflow-x-clip flex flex-col justify-between bg-transparent text-white selection:bg-blue-600 selection:text-white"
         >
-          {/* Persistent Subtle Blueprint Grid spanning all pages, starting from top of screen */}
-          <div 
-            aria-hidden="true" 
-            className="pointer-events-none fixed inset-0 opacity-[0.035] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:32px_32px] z-0" 
-          />
-
           {/* Top Navbar matching Figma Menu Section */}
           <Navbar activeTab={isRecipientMode ? null : activeTab} onTabChange={handleTabChange} />
 

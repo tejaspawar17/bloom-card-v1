@@ -344,6 +344,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
         {state.cardType === 'pokemon' && (
           <div className="absolute top-1/2 -translate-y-1/2 -left-[38px] sm:-left-[54px] scale-90 sm:scale-100 origin-right z-30 flex lg:hidden shadow-xl">
             <VerticalCardSelector
+              layoutId="vertical-segmented-bg-mobile"
               value={state.pokemonSubtype === 'trainer' ? 'trainer' : 'base'}
               onValueChange={(val) => {
                 dispatch({ type: "SET_POKEMON_SUBTYPE", payload: val });
@@ -369,6 +370,7 @@ export default function CardViewer({ onConfirm, onOpenEditTitle, onOpenEditMessa
         {/* 2. Left Vertical Switcher (type="pill") - Desktop Only */}
         <div className={`absolute top-1/2 -translate-y-1/2 right-full mr-[10px] xl:mr-[16px] z-20 hidden lg:flex justify-end transition-opacity duration-300 ${state.cardType === 'pokemon' ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
           <VerticalCardSelector
+              layoutId="vertical-segmented-bg-desktop"
               value={state.pokemonSubtype === 'trainer' ? 'trainer' : 'base'}
               onValueChange={(val) => {
                 dispatch({ type: "SET_POKEMON_SUBTYPE", payload: val });
