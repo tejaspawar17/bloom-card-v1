@@ -242,6 +242,7 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
         {state.selectedBackImage && state.selectedBackImage !== 'none' && backImageSrc && (
           <PolaroidFrame 
             imageSrc={backImageSrc} 
+            showWashiTape={true}
             onClick={!isPreview && onOpenQuickPicker ? () => onOpenQuickPicker('polaroid') : undefined}
           />
         )}
@@ -257,7 +258,7 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
       <div className="absolute z-30 bottom-[13.3%] left-[39.25%] font-['Instrument_Serif',serif] text-[4.44cqw] leading-[5.33cqw] antialiased text-[#141413] font-normal tracking-wide" style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}>From:</div>
 
       <div 
-        className={`absolute z-30 top-[54.0%] left-[24%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        className={`absolute z-30 top-[54.0%] left-[24%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
         style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}
         onClick={() => !isPreview && onOpenEditMessage?.()}
       >
@@ -277,7 +278,7 @@ export function MetallicCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevi
       </div>
 
       <div 
-        className={`absolute z-30 bottom-[13.5%] left-[50.25%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
+        className={`absolute z-30 bottom-[13.5%] left-[50.25%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#141413] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased ${isPreview ? '' : 'cursor-pointer'}`}
         style={{ textShadow: '0 1px 0 rgba(255, 255, 255, 0.55)' }}
         onClick={() => !isPreview && onOpenEditMessage?.()}
       >

@@ -52,10 +52,8 @@ export function PaperCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview 
 
   const backImageSrc = getBackImageSrc();
   const displayDate = state.date || currentDate;
-  const monthMatch = displayDate.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i);
   const yearMatch = displayDate.match(/\b(\d{4})\b/);
   const postmarkYear = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
-  const polaroidCaption = monthMatch ? `${monthMatch[1].toUpperCase()} '${postmarkYear.slice(-2)}` : '';
 
   return (
     <div 
@@ -80,7 +78,6 @@ export function PaperCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview 
           <PolaroidFrame 
             imageSrc={backImageSrc} 
             showWashiTape={true}
-            caption={polaroidCaption}
             onClick={!isPreview && onOpenQuickPicker ? () => onOpenQuickPicker('polaroid') : undefined}
           />
         )}
@@ -129,7 +126,7 @@ export function PaperCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview 
         <div className="absolute z-30 bottom-[4.3%] left-[53%] font-['Instrument_Serif',serif] text-[4.2cqw] leading-[5.2cqw] antialiased text-[#1F1C18] font-normal tracking-wide">Time :</div>
 
         <div 
-        className={"absolute z-30 top-[49.9%] left-[30.8%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#1F1C18] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased " + (isEditing ? 'ring-1 ring-black/10 cursor-text' : (isPreview ? '' : 'cursor-pointer'))}
+        className={"absolute z-30 top-[49.9%] left-[30.8%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#1F1C18] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[55%] block antialiased " + (isEditing ? 'ring-1 ring-black/10 cursor-text' : (isPreview ? '' : 'cursor-pointer'))}
         onClick={() => !isPreview && !isEditing && onOpenEditMessage?.()}
         contentEditable={isEditing}
         suppressContentEditableWarning={true}
@@ -153,7 +150,7 @@ export function PaperCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview 
       </div>
 
       <div 
-        className={"absolute z-30 bottom-[14.5%] left-[56.2%] font-['Instrument_Serif',serif] italic text-[4.7cqw] leading-[5.4cqw] text-[#1F1C18] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased " + (isEditing ? 'ring-1 ring-black/10 cursor-text' : (isPreview ? '' : 'cursor-pointer'))}
+        className={"absolute z-30 bottom-[14.5%] left-[56.2%] font-['Syne_Tactile',cursive] text-[4.44cqw] leading-[5.33cqw] text-[#1F1C18] tracking-normal rounded px-1 -ml-1 outline-none min-w-[50px] truncate max-w-[40%] block antialiased " + (isEditing ? 'ring-1 ring-black/10 cursor-text' : (isPreview ? '' : 'cursor-pointer'))}
         onClick={() => !isPreview && !isEditing && onOpenEditMessage?.()}
         contentEditable={isEditing}
         suppressContentEditableWarning={true}

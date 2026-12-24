@@ -2,7 +2,7 @@ import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
 const GOOGLE_FONTS_CSS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Vampiro+One&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap';
+  'https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Syne+Tactile&family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Vampiro+One&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap';
 
 let cachedFontEmbedCSS = null;
 let fontEmbedPromise = null;

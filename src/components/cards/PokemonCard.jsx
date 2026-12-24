@@ -244,6 +244,7 @@ function computeTrainerIdNumber(dob, name) {
 export function PokemonCardBack({ onOpenEditMessage, onOpenQuickPicker, isPreview = false }) {
   const { state, pokemonCard } = useCard();
   const sealClipId = React.useId();
+  const postmarkId = React.useId();
 
   const backPhoto = 
     state.selectedBackImage === 'landscape' ? '/assets/polaroid-defaults/image1.png' :
@@ -292,9 +293,9 @@ export function PokemonCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevie
           {/* Name Pill (Top Left, z-20) */}
           <div
             onClick={!isPreview ? onOpenEditMessage : undefined}
-            className={`absolute top-[12.6%] left-[4.2%] w-[68%] h-[12.2%] bg-white p-[0.95cqw] rounded-[3.5cqw] shadow-[1cqw_1cqw_0.5cqw_rgba(0,0,0,0.4)] z-30 transform -rotate-3 ${isPreview ? '' : 'cursor-pointer'}`}
+            className={`absolute top-[12.6%] left-[4.2%] w-[68%] h-[12.2%] bg-white p-[0.9cqw] rounded-[3.5cqw] shadow-[1cqw_1cqw_0.5cqw_rgba(0,0,0,0.4)] z-30 transform -rotate-3 ${isPreview ? '' : 'cursor-pointer'}`}
           >
-            <div className="w-full h-full border-[1.15cqw] border-[#FF0000] rounded-[2.7cqw] px-[3.5%] flex items-center justify-center overflow-hidden">
+            <div className="w-full h-full border-[0.95cqw] border-[#FF0000] rounded-[2.7cqw] px-[3.5%] flex items-center justify-center overflow-hidden">
               <span className={`font-['Vampiro_One'] ${trainerDisplayName.length > 11 ? 'text-[4.25cqw]' : 'text-[5.0cqw]'} leading-none pt-[0.35cqw] tracking-wide text-center truncate max-w-full block ${trainerDisplayName ? 'text-[#000000]' : 'text-black/35'}`}>
                 {trainerDisplayName || (!isPreview ? 'Your Name' : '')}
               </span>
@@ -473,18 +474,33 @@ export function PokemonCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevie
 
       <div className="absolute top-[42.7%] left-1/2 -translate-x-1/2 w-[87.8%] h-[52.3%] bg-white rounded-[14px] z-20 shadow-[2px_2px_2px_0.5px_rgba(0,0,0,0.25)] p-[3px] flex flex-col justify-center items-center gap-[10px]">
           <div className="w-full h-full border-[3px] border-[#FF0000] rounded-[12px] bg-white flex flex-col overflow-hidden relative">
-            {/* Header */}
-            <div className="w-full h-[17.9%] bg-[#FF0000] flex items-center justify-center shrink-0">
+            {/* Header (Seal 3: Flanking minimalist Pokéball marks) */}
+            <div className="w-full h-[17.9%] bg-[#FF0000] flex items-center justify-center gap-[2.2cqw] shrink-0">
+              <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[4.1cqw] h-[4.1cqw] opacity-90 shrink-0 pointer-events-none select-none">
+                <circle cx="20" cy="20" r="16.5" stroke="#FFFFFF" strokeWidth="3.2" />
+                <line x1="3.5" y1="20" x2="14" y2="20" stroke="#FFFFFF" strokeWidth="3.2" />
+                <line x1="26" y1="20" x2="36.5" y2="20" stroke="#FFFFFF" strokeWidth="3.2" />
+                <circle cx="20" cy="20" r="5.6" stroke="#FFFFFF" strokeWidth="3" />
+              </svg>
               <span className="font-['Instrument_Sans',Inter,sans-serif] font-semibold text-[5.0cqw] text-white tracking-[0.01em] whitespace-nowrap">You've Got Mail</span>
+              <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[4.1cqw] h-[4.1cqw] opacity-90 shrink-0 pointer-events-none select-none">
+                <circle cx="20" cy="20" r="16.5" stroke="#FFFFFF" strokeWidth="3.2" />
+                <line x1="3.5" y1="20" x2="14" y2="20" stroke="#FFFFFF" strokeWidth="3.2" />
+                <line x1="26" y1="20" x2="36.5" y2="20" stroke="#FFFFFF" strokeWidth="3.2" />
+                <circle cx="20" cy="20" r="5.6" stroke="#FFFFFF" strokeWidth="3" />
+              </svg>
             </div>
 
             {/* Content Body */}
-            <div className="flex-1 w-full px-[10.4%] pt-[8.1%] pb-[6.3%] flex flex-col justify-between">
-              {/* To Line */}
-              <div className="flex items-baseline w-[67.3%]">
-                <span className="font-['Instrument_Sans',Inter,sans-serif] font-semibold uppercase tracking-[0.04em] text-[3.4cqw] text-[#3A3A3C] mr-[6px] leading-none shrink-0">To:</span>
-                <div className="relative flex-1 border-b-[0.5px] border-black pb-[1px]">
-                  <span className="relative font-['Instrument_Sans',Inter,sans-serif] font-semibold text-[4.35cqw] text-[#111111] tracking-[-0.01em] leading-none truncate block">{state.to}</span>
+            <div className="flex-1 w-full px-[9.2%] pt-[8.1%] pb-[6.3%] flex flex-col justify-between">
+              {/* To Line (B2: RPG cursor + Doto 900 + dotted underline) */}
+              <div className="flex items-baseline w-[82%]">
+                <span className="inline-flex items-baseline font-['Instrument_Sans',Inter,sans-serif] font-semibold text-[3.35cqw] text-[#2A2926] mr-[1.5cqw] leading-none shrink-0">
+                  <span aria-hidden="true" className="text-[#FF0000] text-[2.6cqw] mr-[0.9cqw] leading-none relative -top-[0.15cqw]">▸</span>
+                  To:
+                </span>
+                <div className="relative flex-1 min-w-0 border-b-[1.25px] border-dotted border-black/45 pb-[2px]">
+                  <span className="relative font-['Doto',sans-serif] font-black text-[4.35cqw] text-[#111111] tracking-[-0.02em] leading-[1.05] truncate block">{state.to}</span>
                 </div>
               </div>
 
@@ -499,11 +515,44 @@ export function PokemonCardBack({ onOpenEditMessage, onOpenQuickPicker, isPrevie
                  </p>
               </div>
 
-              {/* From Line */}
-              <div className="flex items-baseline w-[66.9%] ml-auto">
-                <span className="font-['Instrument_Sans',Inter,sans-serif] font-semibold uppercase tracking-[0.04em] text-[3.4cqw] text-[#3A3A3C] mr-[6px] leading-none shrink-0">From:</span>
-                <div className="relative flex-1 border-b-[0.5px] border-black pb-[1px]">
-                  <span className="relative font-['Instrument_Sans',Inter,sans-serif] font-semibold text-[4.35cqw] text-[#111111] tracking-[-0.01em] leading-none truncate block">{state.from}</span>
+              {/* Footer Row (Seal 1: Ink Postmark + B2 From Line) */}
+              <div className="relative flex items-end justify-between w-full min-h-[12.5cqw]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 120 120"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="absolute -left-[1.8cqw] -bottom-[2.2cqw] w-[15.2cqw] h-[15.2cqw] -rotate-[12deg] opacity-[0.36] pointer-events-none select-none"
+                >
+                  <defs>
+                    <path id={`${postmarkId}-top`} d="M 22 60 A 38 38 0 0 1 98 60" />
+                    <path id={`${postmarkId}-bot`} d="M 20 60 A 40 40 0 0 0 100 60" />
+                  </defs>
+                  <circle cx="60" cy="60" r="55" stroke="#D10000" strokeWidth="2.6" />
+                  <circle cx="60" cy="60" r="49" stroke="#D10000" strokeWidth="1.2" strokeDasharray="4 3" />
+                  <circle cx="60" cy="60" r="30.5" stroke="#D10000" strokeWidth="1.6" />
+                  <text fill="#D10000" fontFamily="Instrument Sans, sans-serif" fontSize="10.2" fontWeight="700" letterSpacing="1.6">
+                    <textPath href={`#${postmarkId}-top`} startOffset="50%" textAnchor="middle">POKÉ MAIL</textPath>
+                  </text>
+                  <text fill="#D10000" fontFamily="Instrument Sans, sans-serif" fontSize="9.2" fontWeight="700" letterSpacing="1.5">
+                    <textPath href={`#${postmarkId}-bot`} startOffset="50%" textAnchor="middle">★ BLOOM ★</textPath>
+                  </text>
+                  <circle cx="60" cy="60" r="15.5" stroke="#D10000" strokeWidth="2.4" />
+                  <line x1="44.5" y1="60" x2="54.2" y2="60" stroke="#D10000" strokeWidth="2.4" />
+                  <line x1="65.8" y1="60" x2="75.5" y2="60" stroke="#D10000" strokeWidth="2.4" />
+                  <circle cx="60" cy="60" r="5.5" stroke="#D10000" strokeWidth="2.3" />
+                  <circle cx="60" cy="60" r="1.9" fill="#D10000" />
+                </svg>
+
+                {/* From Line */}
+                <div className="flex items-baseline w-[68%] ml-auto pb-[0.6cqw]">
+                  <span className="inline-flex items-baseline font-['Instrument_Sans',Inter,sans-serif] font-semibold text-[3.35cqw] text-[#2A2926] mr-[1.5cqw] leading-none shrink-0">
+                    <span aria-hidden="true" className="text-[#FF0000] text-[2.6cqw] mr-[0.9cqw] leading-none relative -top-[0.15cqw]">▸</span>
+                    From:
+                  </span>
+                  <div className="relative flex-1 min-w-0 border-b-[1.25px] border-dotted border-black/45 pb-[2px]">
+                    <span className="relative font-['Doto',sans-serif] font-black text-[4.35cqw] text-[#111111] tracking-[-0.02em] leading-[1.05] truncate block">{state.from}</span>
+                  </div>
                 </div>
               </div>
             </div>
